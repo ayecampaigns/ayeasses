@@ -1,0 +1,11 @@
+{
+  "environment": "production",
+  "buildTime": "2025-09-15T04:53:11.864Z",
+  "version": "1.0.0",
+  "config": {
+    "NODE_ENV": "production",
+    "REACT_APP_API_URL": "https://api.ayeasses.com",
+    "GENERATE_SOURCEMAP": false,
+    "INLINE_RUNTIME_CHUNK": false
+  }
+}

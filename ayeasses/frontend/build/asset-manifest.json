@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/static/css/main.e34adff5.css",
+    "main.js": "/static/js/main.a443d772.js",
+    "static/media/login-image.jpg": "/static/media/login-image.6630fd1ee88dd9801617.jpg",
+    "static/media/Aye Suite.png": "/static/media/Aye Suite.13a9f4551b0d16f68375.png",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.e34adff5.css",
+    "static/js/main.a443d772.js"
+  ]
+}
