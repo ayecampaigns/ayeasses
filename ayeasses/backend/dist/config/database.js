@@ -22,14 +22,15 @@ const initializeDatabase = async () => {
     const connection = await pool.getConnection();
     logger.info('Database connected successfully');
 
-    // Create users table
+    // Create assessment_user table
     await connection.execute(`
-      CREATE TABLE IF NOT EXISTS users (
+      CREATE TABLE IF NOT EXISTS assessment_user (
         id VARCHAR(24) PRIMARY KEY,
+        username VARCHAR(255) UNIQUE NOT NULL,
         email VARCHAR(255) UNIQUE NOT NULL,
         password VARCHAR(255) NOT NULL,
-        name VARCHAR(255),
-        role ENUM('user', 'admin') DEFAULT 'user',
+        role ENUM('user', 'admin', 'manager') DEFAULT 'user',
+        status ENUM('active', 'inactive') DEFAULT 'active',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
       )
@@ -43,7 +44,7 @@ const initializeDatabase = async () => {
         token VARCHAR(255) UNIQUE NOT NULL,
         expires_at TIMESTAMP NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+        FOREIGN KEY (user_id) REFERENCES assessment_user(id) ON DELETE CASCADE
       )
     `);
 
@@ -65,7 +66,7 @@ const initializeDatabase = async () => {
         created_by VARCHAR(24) NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE CASCADE
+        FOREIGN KEY (created_by) REFERENCES assessment_user(id) ON DELETE CASCADE
       )
     `);
 
@@ -81,7 +82,7 @@ const initializeDatabase = async () => {
         folder VARCHAR(50) NOT NULL,
         uploaded_by VARCHAR(24) NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE CASCADE
+        FOREIGN KEY (uploaded_by) REFERENCES assessment_user(id) ON DELETE CASCADE
       )
     `);
 
@@ -132,7 +133,7 @@ const initializeDatabase = async () => {
       await connection.execute(`
         ALTER TABLE assessment_sessions 
         ADD CONSTRAINT fk_assessment_sessions_user 
-        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+        FOREIGN KEY (user_id) REFERENCES assessment_user(id) ON DELETE CASCADE
       `);
     } catch (error) {
       logger.info('Assessment sessions user foreign key constraint already exists or could not be added');
